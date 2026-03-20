@@ -21,3 +21,6 @@ python-multipart
 
 # Environment Utilities
 python-dotenv
+
+google-generativeai
+langchain-google-genai

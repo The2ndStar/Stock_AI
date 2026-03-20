@@ -25,3 +25,7 @@ models/*.joblib
 # --- OS Specific ---
 .DS_Store
 Thumbs.db
+
+GOOGLE_API_KEY=AIzaSyDWW4xUzWJgitFyBBOli2GBn7R5CyhuoDI
+
+.env
