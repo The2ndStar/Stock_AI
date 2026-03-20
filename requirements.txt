@@ -1,0 +1,23 @@
+# Data Acquisition & Processing
+kagglehub
+yfinance
+pandas
+numpy
+pandas_ta
+
+# Machine Learning & Modeling
+scikit-learn
+xgboost
+joblib
+
+# Visualization & Analysis
+matplotlib
+seaborn
+
+# API & Backend (Lead Dev)
+fastapi
+uvicorn
+python-multipart
+
+# Environment Utilities
+python-dotenv
