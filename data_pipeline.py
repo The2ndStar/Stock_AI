@@ -46,7 +46,7 @@ if not os.path.exists('data'):
     os.makedirs('data')
 
 df_train.to_csv('data/siri_training_ready.csv')
-print("\n✅ Success! File saved at: 'data/siri_training_ready.csv'")
+print("\nSuccess! File saved at: 'data/siri_training_ready.csv'")
 
 # --- STEP 3: Visual Validation (The Lead's Check) ---
 print("Generating Correlation Heatmap...")

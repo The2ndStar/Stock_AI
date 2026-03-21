@@ -70,3 +70,36 @@ if st.sidebar.checkbox("Show Raw Training Data"):
     except:
         st.sidebar.warning("CSV data not found.")
 
+st.markdown("---")
+st.subheader("💬 Chat with your AI Trading Assistant")
+
+# 1. Initialize Chat History in Session State
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# 2. Display Chat History
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# 3. Chat Input Logic
+if prompt := st.chat_input("Ask me anything about the analysis..."):
+    # Add user message to history
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    # 4. Get Response from your FastAPI (or directly from Gemini)
+    with st.chat_message("assistant"):
+        try:
+            # We send the whole history to Gemini so it has context
+            # (Note: This uses your API key, so watch the quota!)
+            response = requests.post("http://127.0.0.1:8000/chat", 
+                                   json={"message": prompt, "history": st.session_state.messages})
+            
+            full_response = response.json()['reply']
+            st.markdown(full_response)
+            st.session_state.messages.append({"role": "assistant", "content": full_response})
+        except:
+            st.error("AI is still on its coffee break (Quota 429). Try again in a minute!")
+
