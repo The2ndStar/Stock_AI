@@ -31,7 +31,6 @@ def prepare_for_training(df):
 
     
     # 3. THE DATA SANITIZER (The Fix) 
-    # Replace infinity with NaN so dropna can catch them
     df.replace([np.inf, -np.inf], np.nan, inplace=True)
     
     # Only keep the features the AI actually needs
