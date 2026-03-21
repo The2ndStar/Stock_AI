@@ -22,7 +22,7 @@ if st.sidebar.button("Run AI Analysis"):
             if response.status_code == 200:
                 data = response.json()
                 
-                # --- ROW 1: Key Metrics ---
+                # ROW 1: Key Metrics 
                 col1, col2, col3 = st.columns(3)
                 
                 # Color code the signal
@@ -34,11 +34,11 @@ if st.sidebar.button("Run AI Analysis"):
 
                 st.markdown("---")
 
-                # --- ROW 2: The Gemini Report ---
+                # ROW 2: The Gemini Report
                 st.subheader("Gemini AI Analyst Report")
                 st.info(data['gemini_report'])
 
-                # --- ROW 3: Probability Visualizer ---
+                # ROW 3: Probability Visualizer
                 st.subheader("Model Vote Breakdown")
                 probs = data['raw_probs']
                 
@@ -92,8 +92,7 @@ if prompt := st.chat_input("Ask me anything about the analysis..."):
     # 4. Get Response from your FastAPI (or directly from Gemini)
     with st.chat_message("assistant"):
         try:
-            # We send the whole history to Gemini so it has context
-            # (Note: This uses your API key, so watch the quota!)
+
             response = requests.post("http://127.0.0.1:8000/chat", 
                                    json={"message": prompt, "history": st.session_state.messages})
             

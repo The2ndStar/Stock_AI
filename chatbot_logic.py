@@ -1,11 +1,10 @@
 import os
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI # Or LangChain-Google
+from langchain_openai import ChatOpenAI 
 
-load_dotenv() # Load your API Key from .env
+load_dotenv()
 
 def generate_trading_report(signal, confidence, ticker="SIRI"):
-    # This is the "Personality" of your bot
     system_prompt = f"""
     You are an expert Wall Street Trading Assistant. 
     The AI Ensemble just analyzed {ticker}.

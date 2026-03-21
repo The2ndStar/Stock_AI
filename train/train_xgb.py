@@ -16,7 +16,6 @@ X_train, X_test = X.iloc[:split], X.iloc[split:]
 y_train, y_test = y.iloc[:split], y.iloc[split:]
 
 # 3. Initialize XGBoost
-# scale_pos_weight helps if there are more 'Down' days than 'Up' days
 model = xgb.XGBClassifier(
     n_estimators=1000,
     learning_rate=0.01,
@@ -24,7 +23,7 @@ model = xgb.XGBClassifier(
     subsample=0.8,
     colsample_bytree=0.8,
     eval_metric='logloss',
-    early_stopping_rounds=50 # Stop if the model starts overfitting
+    early_stopping_rounds=50 
 )
 
 # 4. Fit with Validation to watch for Overfitting

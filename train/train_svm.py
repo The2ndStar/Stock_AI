@@ -39,13 +39,12 @@ param_grid = {
     'kernel': ['rbf']
 }
 
-# probability=True allows the FastAPI bot to show % Confidence!
-# class_weight='balanced' helps with the SIRI imbalanced data
+
 svm = SVC(probability=True, random_state=42, class_weight='balanced')
 grid_search = GridSearchCV(svm, param_grid, cv=3, n_jobs=-1, verbose=1)
 grid_search.fit(X_train, y_train)
 
-# --- 6. EVALUATE ---
+# 6. EVALUATE 
 best_svm = grid_search.best_estimator_
 preds = best_svm.predict(X_test)
 
@@ -53,7 +52,7 @@ print("\n--- SVM Results ---")
 print(f"Best Params: {grid_search.best_params_}")
 print(classification_report(y_test, preds))
 
-# --- 7. SAVE BOTH (Crucial for the API) ---
+# 7. SAVE BOTH (Crucial for the API) 
 os.makedirs(MODEL_DIR, exist_ok=True)
 joblib.dump(best_svm, os.path.join(MODEL_DIR, 'svm_model.joblib'))
 joblib.dump(scaler, os.path.join(MODEL_DIR, 'svm_scaler.joblib')) 

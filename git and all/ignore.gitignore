@@ -1,4 +1,4 @@
-# --- Python & Environment ---
+#Python & Environment
 env/
 venv/
 .env
@@ -6,26 +6,17 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# --- Project Specific Data ---
-# We don't upload the raw Kaggle data (too big)
+# Project Specific Data 
 data/
 archive/
 .cache/
 
-# --- Models ---
-# We usually don't upload the .joblib files to GitHub 
-# because they can be large. We share them via Google Drive or 
-# have friends generate them locally.
-models/*.joblib
-
-# --- IDEs ---
+# IDEs
 .vscode/
 .idea/
 
-# --- OS Specific ---
+# OS Specific
 .DS_Store
 Thumbs.db
-
-GOOGLE_API_KEY=AIzaSyDWW4xUzWJgitFyBBOli2GBn7R5CyhuoDI
 
 .env
