@@ -29,21 +29,27 @@ def home():
 
 @app.get("/predict/{ticker}")
 def predict_stock(ticker: str):
-    ticker = ticker.upper()
-    data_path = os.path.join(BASE_DIR, "data", f"{ticker.lower()}_training_ready.csv")
-    
-    # 1. Check for Data
-    if not os.path.exists(data_path):
-        raise HTTPException(status_code=404, detail=f"Data for {ticker} not found. Run your pipeline!")
-
-    # 2. Check for Models (The Brains)
     try:
-        rf = joblib.load('models/rf_model.joblib')
-        svm = joblib.load('models/svm_model.joblib')
-        scaler = joblib.load('models/svm_scaler.joblib')
-        xgb = joblib.load('models/xgb_model.joblib')
-    except FileNotFoundError:
-        return {"error": "Missing Brains!", "fix": "Collect .joblib files from friends and put them in /models"}
+        ticker = ticker.upper()
+        # --- DEBUG: Print paths to terminal to see where Python is looking ---
+        print(f"DEBUG: BASE_DIR is {BASE_DIR}")
+        
+        data_path = os.path.join(BASE_DIR, "data", f"{ticker.lower()}_training_ready.csv")
+        print(f"DEBUG: Looking for data at {data_path}")
+
+        # Try loading data
+        df = pd.read_csv(data_path, index_col=0)
+        
+        # ... (Your prediction logic here) ...
+
+        return {"status": "Success", "ticker": ticker}
+
+    except Exception as e:
+        # This sends the ACTUAL error message to your browser/Swagger
+        import traceback
+        error_details = traceback.format_exc()
+        print(f"❌ CRASHED: {error_details}")
+        raise HTTPException(status_code=500, detail=f"Python Error: {str(e)}")
 
     # 3. Load Latest Data Row
     df = pd.read_csv(data_path, index_col=0)
